@@ -18,6 +18,7 @@ Desarrollar una aplicación funcional que integre una API pública, manejo de ba
 ---
 
 ## 🛠️ Tecnologías Utilizadas
+
 **Frontend:**
 - HTML5  
 - CSS3  
@@ -33,37 +34,35 @@ Desarrollar una aplicación funcional que integre una API pública, manejo de ba
 
 ---
 
--------
 ## 🚀 Instalación
 
-1️⃣ Clona el repositorio:
+1️⃣ **Clona el repositorio:**
 ```bash
-git clone https://github.com/tuusuario/weather-dashboard-pro.git
----
----
+
 2️⃣ Entra al directorio del proyecto:
 
 cd weather-dashboard-pro
----
----
+
 3️⃣ Instala las dependencias:
 
 npm install
----
-🔑 4. Configurar variables de entorno (.env)
 
+4️⃣ Configura las variables de entorno (.env):
 Crea un archivo .env en la raíz del proyecto con el siguiente contenido:
---
---
-   4. Iniciar el servidor
+
+DB_HOST=localhost
+DB_USER=root
+DB_PASSWORD=123456
+DB_NAME=weather_app
+OPENWEATHER_API_KEY=a14b42bc4f3c63048a7cbb673232a51c
+
+5️⃣ Inicia el servidor:
 El servidor se ejecutará en:
 👉 http://localhost:3000
---
---
-🗄️ 5. Base de datos (MySQL)
+
+🗄️ Base de Datos (MySQL)
 
 Ejecuta el siguiente script SQL en tu gestor (por ejemplo, phpMyAdmin o MySQL Workbench):
-
 
 CREATE DATABASE IF NOT EXISTS weather_app;
 USE weather_app;
@@ -84,16 +83,16 @@ CREATE TABLE IF NOT EXISTS favorites (
 );
 
 
- ![Vista principal de imagenes de la aplicacion](carpeta llamada:  imagenes de la aplicacion)
+👩‍💻 Autor
 
-👩‍💻 7. Autor
-**Autor:** Jose Ricardo Casallas  
-📧 Contacto: 3124122863](casallasjosericardo95@gmail.com)  
-💼 Tecnólogo en Sistemas — Proyecto Full Stack con Node.js, Express y MySQL.
+Autor: Jose Ricardo Casallas
+📧 Correo: casallasjosericardo95@gmail.com
+
+📱 Teléfono: 3124122863
+💼 Perfil: Tecnólogo en Sistemas — Proyecto Full Stack con Node.js, Express y MySQL.
 
 
-
-🚀 8. Próximas Mejoras
+🚀 Próximas Mejoras
 
 Añadir diseño responsive con TailwindCSS o Bootstrap.
 
@@ -101,7 +100,8 @@ Integrar mapas interactivos con Leaflet o Google Maps.
 
 Implementar autenticación con tokens JWT.
 
-Desplegar la app en Render o Railway.
+Desplegar la app en Render o Railw
 
 
 
+⭐ Si te gustó este proyecto, no olvides dejar una estrella en el repositorio.
