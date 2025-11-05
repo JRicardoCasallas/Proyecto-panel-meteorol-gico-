@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Dashboard - Weather Dashboard Pro</title>
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+  <div class="dashboard">
+    <header class="dash-header">
+      <h2>Mis Ciudades</h2>
+      <div>
+        <button id="logout">Cerrar sesión</button>
+      </div>
+    </header>
+
+    <section class="search">
+      <input id="cityInput" placeholder="Buscar ciudad (ej: Bogotá)" />
+      <button id="searchBtn">Buscar</button>
+    </section>
+
+    <section id="weatherResult"></section>
+
+    <section>
+      <h3>Favoritos</h3>
+      <ul id="favoritesList"></ul>
+    </section>
+  </div>
+
+  <script>
+    async function ensureAuth() {
+      const res = await fetch('/api/me');
+      if (!res.ok) {
+        window.location.href = '/login.html';
+      }
+    }
+    ensureAuth();
+
+    document.getElementById('logout').addEventListener('click', async () => {
+      await fetch('/api/logout', { method: 'POST' });
+      window.location.href = '/';
+    });
+
+    const searchBtn = document.getElementById('searchBtn');
+    const cityInput = document.getElementById('cityInput');
+    const weatherResult = document.getElementById('weatherResult');
+    const favoritesList = document.getElementById('favoritesList');
+
+    async function renderFavorites() {
+      const res = await fetch('/api/favorites');
+      if (!res.ok) return;
+      const favs = await res.json();
+      favoritesList.innerHTML = '';
+      favs.forEach(f => {
+        const li = document.createElement('li');
+        li.textContent = f.city;
+        const del = document.createElement('button');
+        del.textContent = 'Eliminar';
+        del.addEventListener('click', async () => {
+          await fetch('/api/favorites/' + f.id, { method: 'DELETE' });
+          renderFavorites();
+        });
+        const saveWeather = document.createElement('button');
+        saveWeather.textContent = 'Ver';
+        saveWeather.addEventListener('click', () => {
+          lookupCity(f.city);
+        });
+        li.append(' ', saveWeather, ' ', del);
+        favoritesList.appendChild(li);
+      });
+    }
+
+    async function lookupCity(city) {
+      const res = await fetch('/api/weather?q=' + encodeURIComponent(city));
+      if (!res.ok) {
+        weatherResult.textContent = 'No se encontró la ciudad o error en la API';
+        return;
+      }
+      const data = await res.json();
+      weatherResult.innerHTML = `
+        <div class="card weather-card">
+          <h3>${data.name} — ${data.sys.country}</h3>
+          <p>${data.weather[0].description}</p>
+          <p>Temp: ${data.main.temp} °C</p>
+          <p>Humedad: ${data.main.humidity}%</p>
+          <p>Viento: ${data.wind.speed} m/s</p>
+          <button id="saveFav">Guardar en favoritos</button>
+        </div>
+      `;
+      document.getElementById('saveFav').addEventListener('click', async () => {
+        await fetch('/api/favorites', {
+          method: 'POST',
+          headers: {'Content-Type':'application/json'},
+          body: JSON.stringify({ city: data.name })
+        });
+        renderFavorites();
+      });
+    }
+
+    searchBtn.addEventListener('click', () => {
+      const q = cityInput.value.trim();
+      if (!q) return;
+      lookupCity(q);
+    });
+
+    // Initial
+    renderFavorites();
+  </script>
+</body>
+</html>

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Registro - Weather Dashboard Pro</title>
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+  <div class="auth-container">
+    <h2>Registro</h2>
+    <form id="registerForm">
+      <label>Usuario</label>
+      <input type="text" name="username" required />
+      <label>Contraseña</label>
+      <input type="password" name="password" required />
+      <button type="submit">Crear cuenta</button>
+    </form>
+    <p>¿Ya tienes cuenta? <a href="/login.html">Inicia sesión</a></p>
+    <div id="msg"></div>
+  </div>
+  <script>
+    const form = document.getElementById('registerForm');
+    const msg = document.getElementById('msg');
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const fd = new FormData(form);
+      const body = { username: fd.get('username'), password: fd.get('password') };
+      const res = await fetch('/api/register', { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify(body) });
+      const j = await res.json();
+      if (res.ok) {
+        window.location.href = '/dashboard.html';
+      } else {
+        msg.textContent = j.error || 'Error';
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,107 @@
+# 🌦️ Weather Dashboard App
+
+## 📋 Descripción del Proyecto
+Esta aplicación web permite consultar el clima en tiempo real de cualquier ciudad del mundo.  
+Fue desarrollada como proyecto de práctica para fortalecer mis habilidades en desarrollo **Full Stack**.
+
+El usuario puede:
+- Buscar una ciudad y ver su temperatura, humedad, viento y descripción del clima.
+- Crear una cuenta e iniciar sesión.
+- Guardar ciudades favoritas.
+- Consultar sus ciudades guardadas en cualquier momento.
+
+---
+
+## 🧠 Objetivo
+Desarrollar una aplicación funcional que integre una API pública, manejo de base de datos y autenticación de usuarios, demostrando competencias en backend y frontend.
+
+---
+
+## 🛠️ Tecnologías Utilizadas
+**Frontend:**
+- HTML5  
+- CSS3  
+- JavaScript (Fetch API)
+
+**Backend:**
+- Node.js  
+- Express.js  
+- MySQL  
+
+**Integraciones:**
+- OpenWeather API (para los datos meteorológicos)
+
+---
+
+-------
+## 🚀 Instalación
+
+1️⃣ Clona el repositorio:
+```bash
+git clone https://github.com/tuusuario/weather-dashboard-pro.git
+---
+---
+2️⃣ Entra al directorio del proyecto:
+
+cd weather-dashboard-pro
+---
+---
+3️⃣ Instala las dependencias:
+
+npm install
+---
+🔑 4. Configurar variables de entorno (.env)
+
+Crea un archivo .env en la raíz del proyecto con el siguiente contenido:
+--
+--
+   4. Iniciar el servidor
+El servidor se ejecutará en:
+👉 http://localhost:3000
+--
+--
+🗄️ 5. Base de datos (MySQL)
+
+Ejecuta el siguiente script SQL en tu gestor (por ejemplo, phpMyAdmin o MySQL Workbench):
+
+
+CREATE DATABASE IF NOT EXISTS weather_app;
+USE weather_app;
+
+CREATE TABLE IF NOT EXISTS users (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  username VARCHAR(100) NOT NULL UNIQUE,
+  password VARCHAR(255) NOT NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS favorites (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  user_id INT NOT NULL,
+  city VARCHAR(150) NOT NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+);
+
+
+ ![Vista principal de imagenes de la aplicacion](carpeta llamada:  imagenes de la aplicacion)
+
+👩‍💻 7. Autor
+**Autor:** Jose Ricardo Casallas  
+📧 Contacto: 3124122863](casallasjosericardo95@gmail.com)  
+💼 Tecnólogo en Sistemas — Proyecto Full Stack con Node.js, Express y MySQL.
+
+
+
+🚀 8. Próximas Mejoras
+
+Añadir diseño responsive con TailwindCSS o Bootstrap.
+
+Integrar mapas interactivos con Leaflet o Google Maps.
+
+Implementar autenticación con tokens JWT.
+
+Desplegar la app en Render o Railway.
+
+
+
