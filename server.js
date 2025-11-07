@@ -9,30 +9,32 @@ const path = require('path');
 const app = express();
 const PORT = process.env.PORT || 3000;
 
-// MySQL pool
+// 🔧 Ajuste: conexión a la base de datos de Railway usando variables correctas
 const pool = mysql.createPool({
-    host: process.env.DB_HOST || 'localhost',
-    user: process.env.DB_USER || 'root',
-    password: process.env.DB_PASSWORD || '',
-    database: process.env.DB_NAME || 'weather_app',
+    host: process.env.MYSQLHOST || process.env.DB_HOST,
+    user: process.env.MYSQLUSER || process.env.DB_USER,
+    password: process.env.MYSQLPASSWORD || process.env.DB_PASSWORD,
+    database: process.env.MYSQLDATABASE || process.env.DB_NAME,
+    port: process.env.MYSQLPORT || 3306,
     waitForConnections: true,
     connectionLimit: 10,
     queueLimit: 0
 });
 
+// Middleware
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.use(session({
     secret: process.env.SESSION_SECRET || 'supersecret',
     resave: false,
     saveUninitialized: false,
-    cookie: { maxAge: 1000 * 60 * 60 * 24 } // 1 day
+    cookie: { maxAge: 1000 * 60 * 60 * 24 } // 1 día
 }));
 
 app.use('/static', express.static(path.join(__dirname, 'public')));
 app.use('/', express.static(path.join(__dirname, 'public')));
 
-// Simple auth middleware
+// Middleware de autenticación
 function requireAuth(req, res, next) {
     if (!req.session.userId) {
         return res.status(401).json({ error: 'Unauthorized' });
@@ -40,7 +42,7 @@ function requireAuth(req, res, next) {
     next();
 }
 
-// Register
+// Registro
 app.post('/api/register', async (req, res) => {
     try {
         const { username, password } = req.body;
@@ -83,7 +85,7 @@ app.post('/api/logout', (req, res) => {
     });
 });
 
-// Get current user info
+// Info del usuario
 app.get('/api/me', requireAuth, async (req, res) => {
     try {
         const [rows] = await pool.query('SELECT id, username, created_at FROM users WHERE id = ?', [req.session.userId]);
@@ -95,7 +97,7 @@ app.get('/api/me', requireAuth, async (req, res) => {
     }
 });
 
-// Favorites CRUD
+// Favoritos
 app.get('/api/favorites', requireAuth, async (req, res) => {
     try {
         const [rows] = await pool.query('SELECT id, city FROM favorites WHERE user_id = ?', [req.session.userId]);
@@ -129,7 +131,7 @@ app.delete('/api/favorites/:id', requireAuth, async (req, res) => {
     }
 });
 
-// Weather proxy (calls OpenWeatherMap)
+// Consulta al clima
 app.get('/api/weather', async (req, res) => {
     try {
         const q = req.query.q;
@@ -150,11 +152,11 @@ app.get('/api/weather', async (req, res) => {
     }
 });
 
-// Fallback - serve index
+// Página principal
 app.get('*', (req, res) => {
     res.sendFile(path.join(__dirname, 'public', 'index.html'));
 });
 
 app.listen(PORT, () => {
-    console.log(`Server running on http://localhost:${PORT}`);
+    console.log(`✅ Server running on port ${PORT}`);
 });
